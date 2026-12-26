@@ -1,0 +1,21 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+}
+const { image, alt } = Astro.props;
+---
+
+<div class="relative w-full bg-center h-[600px]">
+  <Image
+    src={image}
+    alt={alt}
+    widths={[640, 828, 1080, 1200, 1920]}
+    sizes="100vw"
+    loading="lazy"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+</div>

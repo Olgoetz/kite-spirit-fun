@@ -1,0 +1,308 @@
+---
+import { Image } from "astro:assets";
+import { Waves, Heart, Sun, ScanHeart, WavesLadder } from "lucide-react";
+import michi from "@/assets/michi.webp";
+import michiKite from "@/assets/michi_kite.jpeg";
+import workout from "@/assets/workout_somabay.jpg";
+import community from "@/assets/community_1.jpeg";
+import diving from "@/assets/diving.jpeg";
+import { prices } from "@/lib/prices";
+import InstagramReel from "./instagramReel";
+---
+
+<div class="container px-4 max-w-350 mx-auto">
+  <h2
+    id="event"
+    class="scroll-mt-20 pt-20 text-center font-bold text-3xl md:text-5xl uppercase border-b pb-2 text-pink-500"
+  >
+    Event
+  </h2>
+
+  <div class="mt-8  space-y-6">
+    {/* <p class="text-center text-lg">
+      Wir freuen uns riesig ein{" "}
+      <span class="text-pink-500 block md:inline font-bold text-2xl">
+        Move-Spirit-Fun Camp, erstmalig als Ocean Edition
+      </span>{" "}
+      in der traumhaften Soma Bay in Ägypten anbieten zu können.
+    </p> */}
+
+    <div class="bg-linear-to-br from-pink-50 to-blue-50 rounded-lg p-6 md:p-8">
+      <h2 class="text-2xl md:text-3xl font-bold text-center text-pink-500 mb-4">
+        Move-Spirit-Fun Soma Bay 2027 - Ocean Edition
+      </h2>
+      <p class="text-center text-lg font-semibold mb-6">
+        Action, Lifestyle & Community am Roten Meer!
+      </p>
+      <p class="text-center mb-6">
+        Tauche ein in eine Woche voller Energie, Bewegung und Lebensfreude –
+        mit einem abwechslungsreichen Yoga- & Fitnessprogramm, das
+        begeistert, inspiriert und Menschen verbindet. Ob Yoga, Mobility,
+        Dance oder Workouts – die Freude an der Bewegung und das besondere
+        Gemeinschaftsgefühl stehen im Mittelpunkt. Gestalte deine freie Zeit
+        ganz nach deinen Wünschen: beim Kiten, Tauchen, Schnorcheln oder
+        einfach beim Sonne tanken und Seele baumeln lassen.
+      </p>
+      <p class="text-center font-bold text-lg mb-6">
+        Alles kann, nichts muss – gemeinsam bewegen, lachen und das Leben
+        genießen!
+      </p>
+
+      <div>
+        <div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+              <h3 class="text-xl font-bold mb-2 flex items-center gap-2">
+                <Waves className="text-pink-500" size={24} />{" "}
+                Wassersport-Fans?
+              </h3>
+              <p class="text-gray-700">
+                Kite- & Wing-Sessions in einer der schönsten Lagunen
+                Ägyptens.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+              <h3 class="text-xl font-bold mb-2 flex items-center gap-2">
+                <WavesLadder className="text-pink-500" size={24} />{" "}
+                Unterwasserliebhaber?
+              </h3>
+              <p class="text-gray-700">
+                Tauch- und Schnorchelspots, die dich sprachlos machen.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+              <h3 class="text-xl font-bold mb-2 flex items-center gap-2">
+                <ScanHeart className="text-pink-500" size={24} /> Mind &
+                Body Genießer?
+              </h3>
+              <p class="text-gray-700">
+                Yoga bei Sonnenaufgang, Flow & Mobility, Faszientraining und
+                Specials, die Körper & Seele feiern.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+              <h3 class="text-xl font-bold mb-2 flex items-center gap-2">
+                <Sun className="text-pink-500" size={24} /> Einfach Sonne
+                tanken & genießen?
+              </h3>
+              <p class="text-gray-700">
+                Liegestuhl, Meeresrauschen und eine Community, die dich
+                sofort aufnimmt.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 items-center">
+            <div>
+              <div class="bg-pink-100 rounded-lg p-5 mb-6">
+                <h3 class="text-xl font-bold mb-2 flex items-center gap-2">
+                  <Heart
+                    className="text-pink-500 fill-pink-500"
+                    size={24}
+                  />{" "}
+                  Alle willkommen:
+                </h3>
+                <p class="text-gray-700">
+                  Paare, Alleinreisende, Freunde, Anfänger, Fortgeschrittene
+                  – hier zählt nur gute Laune, offene Herzen und die Lust
+                  auf eine fantastische Zeit.
+                </p>
+              </div>
+
+              <div class="border-t-2 border-pink-300 pt-6">
+                <h3 class="text-xl font-bold text-center mb-4">
+                  Das darfst du nicht verpassen – wirklich nicht!
+                </h3>
+                <p class="text-center mb-4">
+                  Dieses Event steckt voller Energie, Leichtigkeit, Spaß und
+                  Gänsehaut-Momenten.
+                </p>
+                <p class="text-center mb-4">
+                  Hier entstehen Freundschaften, die bleiben – Erinnerungen,
+                  die tragen – und Momente, von denen du noch wochenlang
+                  strahlst.
+                </p>
+                <p class="text-center font-semibold text-lg">
+                  Gemeinsam wachsen. Gemeinsam lachen. Gemeinsam genießen.
+                </p>
+                <p class="text-center text-pink-600 font-bold text-xl mt-4">
+                  Dein unvergessliches Erlebnis in Soma Bay wartet auf dich!
+                </p>
+                <p class="text-center font-bold text-xl mt-4">
+                  Ich freue mich auf dich!
+                </p>
+                <p
+                  class="font-dancing text-4xl text-center mt-4"
+                >
+                  Deine Michi
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-center">
+              <Image
+                src={michi}
+                alt="Michaela Süßbauer"
+                widths={[320, 640]}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                loading="lazy"
+                class="rounded-lg w-full max-w-xs h-auto object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {/* <Video /> */}
+  <div id="programm" class="py-4">
+    <InstagramReel client:visible />
+    <p class="text-center text-2xl mt-8 font-extrabold">
+      Freue dich auf eine Woche mit:
+    </p>
+  </div>
+
+  <div class="grid mt-8 md:grid-cols-4 gap-6 items-center text-center mx-auto">
+    <div class="reveal">
+      <div class="flex relative h-100 items-center justify-center">
+        <Image
+          src={michiKite}
+          alt="Kitesurfen SomaBay Ägypten"
+          widths={[400, 640, 828, 1080]}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover -z-10 rounded-lg"
+        />
+        <p class="text-white uppercase text-2xl bg-slate-400/50 w-60 p-8">
+          Kite & <br />
+          Wing
+        </p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="flex relative h-100 items-center justify-center">
+        <Image
+          src={workout}
+          alt="Fitness SomaBay Ägypten"
+          widths={[400, 640, 828, 1080]}
+          sizes="(max-width: 768px) 100vw, 25vw"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover object-left -z-10 rounded-lg"
+        />
+        <p class="text-white uppercase text-2xl bg-slate-400/60 w-60 p-8">
+          Fitness & Yoga
+        </p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="flex relative h-100 items-center justify-center">
+        <Image
+          src={community}
+          alt="Spaß SomaBay Ägypten"
+          widths={[400, 640, 828, 1080]}
+          sizes="(max-width: 768px) 100vw, 25vw"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover -z-10 rounded-lg"
+        />
+        <p class="text-white uppercase text-2xl bg-slate-400/50 w-60 p-8">
+          Spirit & <br />
+          Fun
+        </p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="flex relative h-100 items-center justify-center">
+        <Image
+          src={diving}
+          alt="Tauchen SomaBay Ägypten"
+          widths={[400, 640, 828, 1080]}
+          sizes="(max-width: 768px) 100vw, 25vw"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover -z-10 rounded-lg"
+        />
+        <p class="text-white uppercase text-2xl bg-slate-400/50 w-60 p-8">
+          Scuba & Schnorcheln
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-3 mx-auto gap-8 w-full my-16 h-full md:justify-center items-center">
+    <div class="md:col-span-1 w-full p-4 space-y-4 h-full flex flex-col bg-slate-50 rounded-lg text-center justify-between">
+      <div class="">
+        <h3 class="text-4xl text-pink-500 font-extrabold mb-3">
+          Zeitraum
+        </h3>
+        <p class="text-2xl">09.05. - 15.05.2027</p>
+      </div>
+      <div class="">
+        <h3 class="text-4xl text-pink-500 font-extrabold mb-3">
+          Preis
+        </h3>
+        <p class="text-2xl">
+          ab {prices.superEarlyBird.double} plus Anreise und Geräteverleih
+        </p>
+      </div>
+      {/* <div>
+        <h3 class="text-4xl text-pink-500 font-extrabold mb-3">
+          Kiteschule
+        </h3>
+        <p>7 Bft KiteHouse Soma Bay</p>
+      </div> */}
+    </div>
+    <div class="md:col-span-2 w-full h-full ">
+      <div class="bg-white  rounded-lg relative h-50 md:h-full ">
+        <a
+          href="https://kitehouse-somabay.com/"
+          class="block relative h-full w-full"
+        >
+          <img
+            src="https://kitehouse-somabay.com/UP1/wp-content/uploads/A-dream-come-true.jpg"
+            alt="Kitehouse Soma Bay"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover rounded-lg"
+          />
+        </a>
+      </div>
+      {/* <div class="flex flex-col mt-4 md:mt-0 text-center">
+        <h3 class="text-4xl font-extrabold mb-3">Ort</h3>
+        <p class="text-2xl mb-4">Soma Bay, Ägypten</p>
+         <GoogleMaps /> 
+      </div> */}
+    </div>
+  </div>
+</div>
+
+
+<style>
+  /* Replaces the framer-motion whileInView effect: fade in and swing right
+     and back each time a tile scrolls into view. */
+  .reveal {
+    opacity: 0;
+    isolation: isolate;
+  }
+  .reveal.in-view {
+    animation: reveal-swing 0.8s ease-in-out forwards;
+  }
+  @keyframes reveal-swing {
+    0% { opacity: 0; transform: translateX(0); }
+    50% { transform: translateX(100px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal.in-view { opacity: 1; animation: none; }
+  }
+</style>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      entry.target.classList.toggle("in-view", entry.isIntersecting);
+    }
+  });
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+</script>

@@ -1,0 +1,19 @@
+---
+// One line of the "included" list in a price card (was renderItems()).
+import { CheckCircle2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  item: string;
+  /** White icon, for the highlighted pink card. */
+  special?: boolean;
+}
+const { item, special = false } = Astro.props;
+---
+
+<div class="flex items-center py-2">
+  <CheckCircle2
+    className={cn("mr-5 shrink-0", special ? "text-white" : "text-pink-500")}
+  />
+  <li>{item}</li>
+</div>

@@ -1,0 +1,31 @@
+---
+import { schedule } from "@/lib/event";
+---
+
+<div class="container px-4 max-w-300 mx-auto">
+  <h2 class="scroll-mt-20 pt-20 text-center font-bold text-3xl md:text-5xl border-b pb-2 mb-10 text-pink-500">
+    So könnte DEIN perfekter Urlaubstag aussehen ☀️
+  </h2>
+
+  <ol class="relative border-l-2 border-pink-200 ml-4 md:ml-6 space-y-8">
+    {schedule.map((item) => (
+      <li class="ml-6 md:ml-8">
+        <span class="absolute -left-[11px] flex h-5 w-5 items-center justify-center rounded-full bg-pink-500 ring-4 ring-white" />
+        <div class="flex flex-col md:flex-row md:items-baseline md:gap-4">
+          <span class="text-pink-500 font-bold text-lg tabular-nums md:w-32 md:shrink-0">
+            {item.time}
+          </span>
+          <div>
+            <h3 class="font-bold text-lg">{item.title}</h3>
+            <p class="text-gray-700">{item.desc}</p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <p class="text-center text-lg mt-12 max-w-2xl mx-auto">
+    <span class="font-bold">Und das Schönste daran?</span> Alles kann,
+    nichts muss! Deine Auszeit, dein Rhythmus, dein Wohlfühlmoment. 💛
+  </p>
+</div>

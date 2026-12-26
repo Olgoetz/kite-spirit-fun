@@ -1,13 +1,13 @@
 
 resource "vercel_project" "this" {
   name      = github_repository.this.name
-  framework = "nextjs"
+  framework = "astro"
 
 
   git_repository = {
     type              = "github"
     repo              = github_repository.this.full_name
-    production_branch = "prod"
+    production_branch = "main"
   }
   vercel_authentication = {
     deployment_type    = "none"
@@ -43,34 +43,40 @@ resource "vercel_project_environment_variable" "resend_key" {
   key        = "RESEND_API_KEY"
   value      = var.RESEND_API_KEY
   target     = ["production", "preview", "development"]
+  sensitive  = false
 }
 resource "vercel_project_environment_variable" "resend_from" {
   project_id = vercel_project.this.id
   key        = "RESEND_FROM_EMAIL"
   value      = var.RESEND_FROM_EMAIL
   target     = ["production", "preview", "development"]
+  sensitive  = false
 }
 resource "vercel_project_environment_variable" "resend_to_booking" {
   project_id = vercel_project.this.id
   key        = "RESEND_TO_EMAIL_BOOKING"
   value      = var.RESEND_TO_EMAIL_BOOKING
   target     = ["preview", "development"]
+  sensitive  = false
 }
 resource "vercel_project_environment_variable" "resend_to_booking_prod" {
   project_id = vercel_project.this.id
   key        = "RESEND_TO_EMAIL_BOOKING"
   value      = var.RESEND_TO_EMAIL_BOOKING_PROD
   target     = ["production"]
+  sensitive  = false
 }
 resource "vercel_project_environment_variable" "resend_to_event" {
   project_id = vercel_project.this.id
   key        = "RESEND_TO_EMAIL_EVENT"
   value      = var.RESEND_TO_EMAIL_EVENT
   target     = ["production", "preview", "development"]
+  sensitive  = false
 }
 resource "vercel_project_environment_variable" "url" {
   project_id = vercel_project.this.id
   key        = "URL"
   value      = var.URL
   target     = ["production", "preview", "development"]
+  sensitive  = false
 }
