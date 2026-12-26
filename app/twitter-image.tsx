@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const alt = "Move, Spirit und Fun Event - Ocean Edition in Soma Bay";
 export const size = {
   width: 1200,

@@ -33,17 +33,23 @@ const Event = () => {
 
         <div className="bg-linear-to-br from-pink-50 to-blue-50 rounded-lg p-6 md:p-8">
           <h2 className="text-2xl md:text-3xl font-bold text-center text-pink-500 mb-4">
-            Move-Spirt-Fun Soma Bay 2027 - Ocean Edition
+            Move-Spirit-Fun Soma Bay 2027 - Ocean Edition
           </h2>
           <p className="text-center text-lg font-semibold mb-6">
             Action, Lifestyle & Community am Roten Meer!
           </p>
           <p className="text-center mb-6">
             Tauche ein in eine Woche voller Energie, Bewegung und Lebensfreude –
-            ein Event, das verbindet, begeistert und inspiriert. Egal ob du
-            kiten, tauchen, schnorcheln, einfach die Sonne genießen oder dich
-            bei Yoga, Mobility & Workouts auspowern willst: Hier ist für jede*n
-            etwas dabei!
+            mit einem abwechslungsreichen Yoga- & Fitnessprogramm, das
+            begeistert, inspiriert und Menschen verbindet. Ob Yoga, Mobility,
+            Dance oder Workouts – die Freude an der Bewegung und das besondere
+            Gemeinschaftsgefühl stehen im Mittelpunkt. Gestalte deine freie Zeit
+            ganz nach deinen Wünschen: beim Kiten, Tauchen, Schnorcheln oder
+            einfach beim Sonne tanken und Seele baumeln lassen.
+          </p>
+          <p className="text-center font-bold text-lg mb-6">
+            Alles kann, nichts muss – gemeinsam bewegen, lachen und das Leben
+            genießen!
           </p>
 
           <div>

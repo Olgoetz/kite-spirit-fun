@@ -15,7 +15,7 @@ const Hero = () => {
           <Image
             fill={true}
             priority={true}
-            quality={85}
+            quality={75}
             sizes="100vw"
             fetchPriority="high"
             src={hero_1}
@@ -35,8 +35,7 @@ const Hero = () => {
               <p>in der traumhaften SomaBay in Ägypten</p>
             </h1>
             <p className="text-lg md:text-2xl font-medium max-w-2xl mx-auto">
-              Eine Woche Kiten, Yoga, Fitness & Community am Roten Meer – für
-              Anfänger und Profis.
+              Yoga, Fitness & Community am Roten Meer – für Anfänger und Profis.
             </p>
             <p className="text-2xl md:text-6xl font-black">
               09.05. - 15.05.2027

@@ -25,7 +25,6 @@ export const metadata: Metadata = {
   keywords: [
     "Kitesurfen",
     "Fitness",
-    "Gardasee",
     "Yoga",
     "Kitecamp",
     "The Breakers",

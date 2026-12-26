@@ -49,6 +49,7 @@ export const Footer = () => {
                   <Link href="https://www.michaela-suessbauer.de">
                     <Image
                       src="/logo_michi.png"
+                      unoptimized
                       alt="Michaela Suessbauer"
                       width={50}
                       height={100}

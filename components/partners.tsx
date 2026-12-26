@@ -21,6 +21,7 @@ const Partners = () => {
               {p.logo ? (
                 <Image
                   src={p.logo}
+                  unoptimized
                   alt={p.name}
                   width={160}
                   height={60}

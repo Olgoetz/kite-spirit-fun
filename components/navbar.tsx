@@ -71,6 +71,7 @@ const Navbar = () => {
             width={40}
             height={40}
             src="/logo_michi.png"
+            unoptimized
             alt="Michaela Süßbauer"
             className="h-auto w-auto"
           />
@@ -118,6 +119,7 @@ const Navbar = () => {
                 width={40}
                 height={40}
                 src="/logo_michi.png"
+                unoptimized
                 alt="Michaela Süßbauer"
                 className="z-[500] h-auto w-auto"
               />

@@ -28,34 +28,34 @@ export const inclusions = [
 // A typical day – shown in the "So sieht dein Tag aus" timeline.
 export const schedule = [
   {
-    time: "07:00",
-    title: "Sunrise Yoga",
-    desc: "Sanfter Start in den Tag mit Blick aufs Meer.",
+    time: "08:00 Uhr",
+    title: "Rise & Shine",
+    desc: "Starte mit Yoga, Mobility oder einem energiegeladenen Workout in den Tag – mit Meerblick und einer großen Portion guter Laune.",
   },
   {
-    time: "08:30",
-    title: "Frühstück",
-    desc: "Ausgiebiges Frühstück am Buffet.",
+    time: "09:00 Uhr",
+    title: "Breakfast & Connect",
+    desc: "Gemeinsam frühstücken, genießen, quatschen und Pläne für den Tag schmieden.",
   },
   {
-    time: "10:00",
-    title: "Kite- & Wing-Session",
-    desc: "Auf dem Wasser mit Betreuung – oder entspannen am Strand.",
+    time: "Tagsüber",
+    title: "Me Time – Dein Tag, deine Möglichkeiten!",
+    desc: "Kiten, Tauchen, Schnorcheln, Sonne tanken oder einfach mal die Seele baumeln lassen. Du entscheidest, worauf du Lust hast!",
   },
   {
-    time: "13:00",
-    title: "Lunch & Freizeit",
-    desc: "Pause, Schnorcheln oder einfach Sonne tanken.",
+    time: "Nachmittags",
+    title: "Move & Feel Good",
+    desc: "Eine abwechslungsreiche Yoga-, Mobility- oder Workout-Session sorgt für neue Energie und ein rundum gutes Körpergefühl.",
   },
   {
-    time: "16:00",
-    title: "Mobility & Workout",
-    desc: "Faszientraining, Kraft & Recovery für Wassersportler.",
+    time: "Sunset",
+    title: "Sunset Vibes – Gemeinsam den Moment genießen",
+    desc: "Ein Sundowner mit Blick aufs Meer oder eine besondere Sunset-Bootstour – die schönsten Momente erlebt man gemeinsam.",
   },
   {
-    time: "18:30",
-    title: "Sunset & Community",
-    desc: "Sunset Boot Tour, Bedouin Dinner oder gemeinsamer Ausklang.",
+    time: "Abends",
+    title: "Dinner & Good Times",
+    desc: "Leckeres Essen, tolle Gespräche, viel Lachen und besondere Abendspecials in bester Gesellschaft.",
   },
 ];
 

@@ -399,7 +399,7 @@ const Packages = () => {
               </p>
 
               <Link
-                href="/Price List KiteHouse for Kite - Spirit - Fun - May 2026.pdf"
+                href="/Price List KiteHouse for Kite - Spirit - Fun - May 2027.pdf"
                 passHref
                 target="_blank"
                 className="flex items-center justify-center gap-4 bg-pink-500 hover:bg-pink-600 text-white rounded-lg p-4 transition-colors duration-200"

@@ -34,7 +34,7 @@ export function StructuredData() {
       url: process.env.URL,
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
-      validFrom: "2025-12-01",
+      validFrom: "2026-11-02",
     },
     organizer: [
       {
