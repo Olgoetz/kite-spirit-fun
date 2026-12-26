@@ -27,17 +27,13 @@ const standardItems =
 
       <p>
         Unsere Unterkunft, das{" "}
-        <a
-          class="text-pink-500"
-          href="https://www.thebreakers-somabay.com/de/"
-        >
+        <a class="text-pink-500" href="https://www.thebreakers-somabay.com/de/">
           Breakers
         </a>
-        , liegt in der wunderschönen Bucht von Soma Bay. Eine tolle Anlage
-        mit einem traumhaften Strand, türkisblauem Wasser, unvergleichbarem
-        Riff zum Schnorcheln und herausragender Nähe zum Kitespot. Die
-        Zimmer sind sehr schön und modern eingerichtet und das Essen ist
-        hervorragend.
+        , liegt in der wunderschönen Bucht von Soma Bay. Eine tolle Anlage mit
+        einem traumhaften Strand, türkisblauem Wasser, unvergleichbarem Riff zum
+        Schnorcheln und herausragender Nähe zum Kitespot. Die Zimmer sind sehr
+        schön und modern eingerichtet und das Essen ist hervorragend.
       </p>
     </div>
     <div class="border-l-4 p-4 border-pink-500">
@@ -47,19 +43,15 @@ const standardItems =
       </div>
       <p>
         Die sehr beliebte Kiteschule{" "}
-        <a
-          class="text-pink-500"
-          href="https://kitehouse-somabay.com/de/"
-        >
+        <a class="text-pink-500" href="https://kitehouse-somabay.com/de/">
           7Bft Kitehouse
         </a>{" "}
-        ist nur 10 Fahrminuten mit dem Shuttle von unserer Unterkunft
-        entfernt. Das Team besteht aus super netten, lustigen und hoch
-        qualifizierten Lehrern und sehr hilfsbereiten Beachboys die immer
-        auf Euch schauen. Ich komme seit vielen Jahren an diese Station und
-        fühle mich immer wohl. Für alle geübten Kiter gibt es mehrmals
-        täglich die Option auf einen Downwinder zu einer wunderschönen Insel
-        mit karibischem Flair.
+        ist nur 10 Fahrminuten mit dem Shuttle von unserer Unterkunft entfernt.
+        Das Team besteht aus super netten, lustigen und hoch qualifizierten
+        Lehrern und sehr hilfsbereiten Beachboys die immer auf Euch schauen. Ich
+        komme seit vielen Jahren an diese Station und fühle mich immer wohl. Für
+        alle geübten Kiter gibt es mehrmals täglich die Option auf einen
+        Downwinder zu einer wunderschönen Insel mit karibischem Flair.
       </p>
     </div>
     <div class="border-l-4 p-4 border-pink-500">
@@ -75,8 +67,8 @@ const standardItems =
         >
           Orca Tauchbasis
         </a>{" "}
-        bietet Zugang zur attraktiven Rifflandschaft vom Ras Abu Soma mit
-        ihrer farbenprächtigen Vielfalt – vom Hausriff mit Riesenmuränen,
+        bietet Zugang zur attraktiven Rifflandschaft vom Ras Abu Soma mit ihrer
+        farbenprächtigen Vielfalt – vom Hausriff mit Riesenmuränen,
         Zackenbarschen und Barrakudas bis zu den Top-Bootstauchplätzen der
         Region Safaga. Die über 30 verschiedenen Tauchplätze begeistern mit
         Drop-Offs, Gorgoniengärten, großem Fischreichtum und herrlichen
@@ -90,14 +82,14 @@ const standardItems =
       </div>
       <p>
         Tägliche Kurse in einer traumhaften Umgebung mit Blick aufs Meer. Am
-        Morgen gibt es spezielle Yoga- und Mobility-Sessions, die euch
-        optimal auf den Tag vorbereiten. Erlebt dynamische Workouts und
-        DAYO-Sessions (Dance & Yoga) in einer inspirierenden Atmosphäre.
+        Morgen gibt es spezielle Yoga- und Mobility-Sessions, die euch optimal
+        auf den Tag vorbereiten. Erlebt dynamische Workouts und DAYO-Sessions
+        (Dance & Yoga) in einer inspirierenden Atmosphäre.
       </p>
     </div>
   </div>
   <div id="pakete" class="scroll-mt-20 md:pt-20 pt-10">
-    <h2 class="text-center font-bold text-3xl md:text-5xl text-pink-500 uppercase border-b pb-2 ">
+    <h2 class="text-center font-bold text-3xl md:text-5xl text-pink-500 uppercase border-b pb-2">
       Preise
     </h2>
     <div class="mt-6 flex flex-col items-center gap-3">
@@ -106,16 +98,29 @@ const standardItems =
       </p>
       {/* client:idle, not client:visible: the countdown renders nothing on the
           server, so there is nothing for the visibility check to observe. */}
-      <Countdown client:idle
+      <Countdown
+        client:idle
         heading="{name} ({discount} Rabatt) endet in:"
         headingClassName="text-center text-lg"
       />
     </div>
   </div>
   <div class="grid md:grid-cols-3 gap-y-8 gap-x-10 mt-30">
-    <div class={cn("rounded-lg border bg-card text-card-foreground shadow-sm", "flex flex-col h-full bg-pink-500 text-white md:scale-110")}>
+    <div
+      class={cn(
+        "rounded-lg border bg-card text-card-foreground shadow-sm",
+        "flex flex-col h-full bg-pink-500 text-white md:scale-110",
+      )}
+    >
       <div class={cn("flex flex-col space-y-1.5 p-6", "relative")}>
-        <h3 class={cn("text-2xl font-semibold leading-none tracking-tight", "text-3xl")}>Super Early Bird</h3>
+        <h3
+          class={cn(
+            "text-2xl font-semibold leading-none tracking-tight",
+            "text-3xl",
+          )}
+        >
+          Super Early Bird
+        </h3>
         <p class="absolute border-pink-500 border -top-3 -right-4 rotate-12 text-sm bg-white m-2 p-1 rounded-lg font-extrabold text-center text-pink-500 max-w-[160px] leading-tight">
           nur noch wenige Plätze
         </p>
@@ -125,24 +130,27 @@ const standardItems =
       </div>
       <div class={cn("p-6 pt-0", "grow")}>
         <ul>
-          {standardItems.map((item) => <CheckItem item={item} special />)}
-                    <li class="flex flex-col items-center gap-2 justify-center  text-center">
+          {standardItems.map((item) => (
+            <CheckItem item={item} special />
+          ))}
+          <li class="flex flex-col items-center gap-2 justify-center text-center">
             <PlusCircleIcon
               size={40}
               className="shrink-0 text-pink-500 fill-white"
             />
-            <span class="text-white text-2xl font-bold">
-              15% Rabatt
-            </span>{" "}
-            auf Beach Use, Storage, Kurse, Leihmaterial
+            <span class="text-white text-2xl font-bold">15% Rabatt</span> auf
+            Beach Use, Storage, Kurse, Leihmaterial
           </li>
         </ul>
       </div>
-      <div class={cn("flex items-center p-6 pt-0", "flex-col items-center justify-center bg-white text-pink-500 p-5 gap-4")}>
+      <div
+        class={cn(
+          "flex items-center p-6 pt-0",
+          "flex-col items-center justify-center bg-white text-pink-500 p-5 gap-4",
+        )}
+      >
         <div class="flex flex-col items-center">
-          <p class="text-5xl font-semibold">
-            {prices.superEarlyBird.double}*
-          </p>
+          <p class="text-5xl font-semibold">{prices.superEarlyBird.double}*</p>
           <p class="text-sm text-pink-500/80">
             entspricht {prices.superEarlyBird.perNight} / Nacht p. P.
           </p>
@@ -157,7 +165,8 @@ const standardItems =
           <p>zzgl. Kitematerial/-kurs</p>
         </div>
         <div class="my-4">
-          <Booking client:idle
+          <Booking
+            client:idle
             package_name={"Super Early Bird"}
             styles="bg-pink-500 font-bold text-white"
           />
@@ -166,35 +175,50 @@ const standardItems =
       <div class="flex p-5">
         <p class="mr-3">*</p>
         <div>
-          <p>
-            Doppelzimmer zur Einzelnutzung {prices.superEarlyBird.single}
-          </p>
+          <p>Doppelzimmer zur Einzelnutzung {prices.superEarlyBird.single}</p>
         </div>
       </div>
     </div>
 
     {/* REGULAR */}
-    <div class={cn("rounded-lg border bg-card text-card-foreground shadow-sm", "flex flex-col h-full")}>
+    <div
+      class={cn(
+        "rounded-lg border bg-card text-card-foreground shadow-sm",
+        "flex flex-col h-full",
+      )}
+    >
       <div class={cn("flex flex-col space-y-1.5 p-6", "relative")}>
-        <h3 class={cn("text-2xl font-semibold leading-none tracking-tight", "text-3xl")}>Regular</h3>
+        <h3
+          class={cn(
+            "text-2xl font-semibold leading-none tracking-tight",
+            "text-3xl",
+          )}
+        >
+          Regular
+        </h3>
         <p class="text-sm text-muted-foreground">bei Buchung ab 01.04.2027</p>
       </div>
       <div class={cn("p-6 pt-0", "grow")}>
         <ul>
-          {standardItems.map((item) => <CheckItem item={item} />)}
-                    <li class="flex flex-col items-center gap-2 justify-center  text-center">
+          {standardItems.map((item) => (
+            <CheckItem item={item} />
+          ))}
+          <li class="flex flex-col items-center gap-2 justify-center text-center">
             <PlusCircleIcon
               size={40}
               className="shrink-0 text-white fill-pink-500"
             />
-            <span class="text-pink-500 text-2xl font-bold">
-              15% Rabatt
-            </span>{" "}
-            auf Beach Use, Storage, Kurse, Leihmaterial
+            <span class="text-pink-500 text-2xl font-bold">15% Rabatt</span> auf
+            Beach Use, Storage, Kurse, Leihmaterial
           </li>
         </ul>
       </div>
-      <div class={cn("flex items-center p-6 pt-0", "flex-col items-center justify-center bg-pink-500/70 text-white p-5 gap-4")}>
+      <div
+        class={cn(
+          "flex items-center p-6 pt-0",
+          "flex-col items-center justify-center bg-pink-500/70 text-white p-5 gap-4",
+        )}
+      >
         <div class="flex flex-col items-center">
           <p class="text-5xl font-semibold">{prices.regular.double}*</p>
           <p class="text-sm text-white/80">
@@ -207,7 +231,8 @@ const standardItems =
           <p>zzgl. Kitematerial/-kurs</p>
         </div>
         <div class="my-4">
-          <Booking client:idle
+          <Booking
+            client:idle
             package_name={"Regular"}
             styles="bg-pink-500 font-bold text-white"
           />
@@ -222,33 +247,48 @@ const standardItems =
     </div>
 
     {/* EARLY BIRD */}
-    <div class={cn("rounded-lg border bg-card text-card-foreground shadow-sm", "flex flex-col h-full")}>
+    <div
+      class={cn(
+        "rounded-lg border bg-card text-card-foreground shadow-sm",
+        "flex flex-col h-full",
+      )}
+    >
       <div class={cn("flex flex-col space-y-1.5 p-6", "relative")}>
-        <h3 class={cn("text-2xl font-semibold leading-none tracking-tight", "text-3xl")}>Early Bird</h3>
+        <h3
+          class={cn(
+            "text-2xl font-semibold leading-none tracking-tight",
+            "text-3xl",
+          )}
+        >
+          Early Bird
+        </h3>
         <p class="text-sm text-muted-foreground">
           bei Buchung zwischen 01.02. - 31.03.2027
         </p>
       </div>
       <div class={cn("p-6 pt-0", "grow")}>
         <ul>
-          {standardItems.map((item) => <CheckItem item={item} />)}
-                    <li class="flex flex-col items-center gap-2 justify-center  text-center">
+          {standardItems.map((item) => (
+            <CheckItem item={item} />
+          ))}
+          <li class="flex flex-col items-center gap-2 justify-center text-center">
             <PlusCircleIcon
               size={40}
               className="shrink-0 text-white fill-pink-500"
             />
-            <span class="text-pink-500 text-2xl font-bold">
-              15% Rabatt
-            </span>{" "}
-            auf Beach Use, Storage, Kurse, Leihmaterial
+            <span class="text-pink-500 text-2xl font-bold">15% Rabatt</span> auf
+            Beach Use, Storage, Kurse, Leihmaterial
           </li>
         </ul>
       </div>
-      <div class={cn("flex items-center p-6 pt-0", "flex-col items-center justify-center bg-pink-500/70 text-white p-5 gap-4")}>
+      <div
+        class={cn(
+          "flex items-center p-6 pt-0",
+          "flex-col items-center justify-center bg-pink-500/70 text-white p-5 gap-4",
+        )}
+      >
         <div class="flex flex-col items-center">
-          <p class="text-5xl font-semibold">
-            {prices.earlyBird.double}*
-          </p>
+          <p class="text-5xl font-semibold">{prices.earlyBird.double}*</p>
           <p class="text-sm text-white/80">
             entspricht {prices.earlyBird.perNight} / Nacht p. P.
           </p>
@@ -263,7 +303,8 @@ const standardItems =
           <p>zzgl. Kitematerial/-kurs</p>
         </div>
         <div class="my-4">
-          <Booking client:idle
+          <Booking
+            client:idle
             package_name={"Early Bird"}
             styles="bg-pink-500 font-bold text-white"
           />
@@ -291,11 +332,14 @@ const standardItems =
             findest du hier:
           </p>
 
-          <a href="/Price List KiteHouse for Kite - Spirit - Fun - May 2027.pdf" target="_blank" class="flex items-center justify-center gap-4 bg-pink-500 hover:bg-pink-600 text-white rounded-lg p-4 transition-colors duration-200"
+          <a
+            href="/Price List KiteHouse for Kite - Spirit - Fun - May 2027.pdf"
+            target="_blank"
+            class="flex items-center justify-center gap-4 bg-pink-500 hover:bg-pink-600 text-white rounded-lg p-4 transition-colors duration-200"
           >
             <TbFileTypePdf size={40} />
             <span class="font-semibold text-lg">
-              Preisliste herunterladen (PDF)
+              Preisliste herunterladen (PDF) (ohne Gewähr)
             </span>
           </a>
         </div>
@@ -303,9 +347,7 @@ const standardItems =
         <div class="bg-pink-100 rounded-lg p-6 text-center">
           <p class="text-xl">
             Auf die gelisteten Preise bekommst du{" "}
-            <span class="font-bold text-3xl text-pink-600">
-              15% Rabatt!
-            </span>
+            <span class="font-bold text-3xl text-pink-600">15% Rabatt!</span>
           </p>
         </div>
       </div>
@@ -318,8 +360,7 @@ const standardItems =
         <div class="bg-white rounded-lg p-6 mb-6 shadow-sm space-y-4 text-left text-sm md:text-base">
           <div>
             <p>
-              Für alle Tauch-Interessierten biete ich im Rahmen unseres
-              Events{" "}
+              Für alle Tauch-Interessierten biete ich im Rahmen unseres Events{" "}
               <span class="font-semibold">
                 Schnupper-Tauchen im Pool kostenfrei
               </span>{" "}
@@ -333,13 +374,13 @@ const standardItems =
 
           <div class="border-t pt-4">
             <p class="font-semibold mb-2">
-              Für bereits zertifizierte Taucher kann ich euch attraktive
-              Pakete anbieten:
+              Für bereits zertifizierte Taucher kann ich euch attraktive Pakete
+              anbieten:
             </p>
             <ul class="list-disc list-outside ml-5 space-y-1">
               <li>
-                <span class="font-semibold">Paket 1:</span> 5 Tauchgänge
-                am wunderschönen Hausriff für nur 110,00 €
+                <span class="font-semibold">Paket 1:</span> 5 Tauchgänge am
+                wunderschönen Hausriff für nur 110,00 €
               </li>
               <li>
                 <span class="font-semibold">Paket 2:</span> 3 Tage
@@ -351,17 +392,16 @@ const standardItems =
 
           <div class="border-t pt-4">
             <p class="font-semibold mb-2">
-              Auch für Aus- und Weiterbildungen habe ich attraktive
-              Angebote:
+              Auch für Aus- und Weiterbildungen habe ich attraktive Angebote:
             </p>
             <ul class="list-disc list-outside ml-5 space-y-1">
               <li>
-                <span class="font-semibold">Specialities Bundle 2</span>{" "}
-                für 42,00 € pro TG (plus Tauchgänge)
+                <span class="font-semibold">Specialities Bundle 2</span> für
+                42,00 € pro TG (plus Tauchgänge)
               </li>
               <li>
-                <span class="font-semibold">Specialities Bundle 4</span>{" "}
-                für 40,00 € pro TG (plus Tauchgänge)
+                <span class="font-semibold">Specialities Bundle 4</span> für
+                40,00 € pro TG (plus Tauchgänge)
               </li>
             </ul>
           </div>
