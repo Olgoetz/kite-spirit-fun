@@ -1,25 +1,23 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { earlyBirdDeadline } from "@/lib/event";
+import { useDiscountTier } from "@/lib/use-discount-tier";
 
 type TimeLeft = {
   days: number;
   hours: number;
   minutes: number;
   seconds: number;
-  expired: boolean;
 };
 
-function getTimeLeft(target: number): TimeLeft {
+function getTimeLeft(target: number): TimeLeft | null {
   const diff = target - Date.now();
-  if (diff <= 0) {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0, expired: true };
-  }
-  const seconds = Math.floor((diff / 1000) % 60);
-  const minutes = Math.floor((diff / 1000 / 60) % 60);
-  const hours = Math.floor((diff / 1000 / 60 / 60) % 24);
-  const days = Math.floor(diff / 1000 / 60 / 60 / 24);
-  return { days, hours, minutes, seconds, expired: false };
+  if (diff <= 0) return null;
+  return {
+    seconds: Math.floor((diff / 1000) % 60),
+    minutes: Math.floor((diff / 1000 / 60) % 60),
+    hours: Math.floor((diff / 1000 / 60 / 60) % 24),
+    days: Math.floor(diff / 1000 / 60 / 60 / 24),
+  };
 }
 
 const Unit = ({
@@ -49,26 +47,46 @@ const Unit = ({
   </div>
 );
 
-const Countdown = ({ light = false }: { light?: boolean }) => {
-  const target = new Date(earlyBirdDeadline).getTime();
+// Counts down to the end of the currently active discount tier and renders
+// nothing once all tiers have ended. `heading` is shown above the timer;
+// "{name}" and "{discount}" in it are replaced with the active tier's values.
+const Countdown = ({
+  light = false,
+  heading,
+  headingClassName,
+}: {
+  light?: boolean;
+  heading?: string;
+  headingClassName?: string;
+}) => {
+  const tier = useDiscountTier();
   const [time, setTime] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
+    if (!tier) return;
+    const target = new Date(tier.until).getTime();
     setTime(getTimeLeft(target));
     const id = setInterval(() => setTime(getTimeLeft(target)), 1000);
     return () => clearInterval(id);
-  }, [target]);
+  }, [tier]);
 
-  // Avoid hydration mismatch: render nothing until mounted on the client.
-  if (!time) return null;
-  if (time.expired) return null;
+  if (!tier || !time) return null;
 
   return (
-    <div className="flex items-center gap-4 md:gap-6">
-      <Unit value={time.days} label="Tage" light={light} />
-      <Unit value={time.hours} label="Std" light={light} />
-      <Unit value={time.minutes} label="Min" light={light} />
-      <Unit value={time.seconds} label="Sek" light={light} />
+    <div className="flex flex-col items-center gap-4">
+      {heading && (
+        <p className={headingClassName}>
+          {heading
+            .replace("{name}", tier.name)
+            .replace("{discount}", tier.discount)}
+        </p>
+      )}
+      <div className="flex items-center gap-4 md:gap-6">
+        <Unit value={time.days} label="Tage" light={light} />
+        <Unit value={time.hours} label="Std" light={light} />
+        <Unit value={time.minutes} label="Min" light={light} />
+        <Unit value={time.seconds} label="Sek" light={light} />
+      </div>
     </div>
   );
 };

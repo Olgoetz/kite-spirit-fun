@@ -167,13 +167,13 @@ const Packages = () => {
           Preise
         </h2>
         <div className="mt-6 flex flex-col items-center gap-3">
-          <p className="text-center text-lg">
-            <span className="font-bold text-pink-500">
-              nur noch {spotsLeft} Plätze
-            </span>{" "}
-            – Frühbucher-Rabatt endet in:
+          <p className="text-center text-lg font-bold text-pink-500">
+            nur noch {spotsLeft} Plätze
           </p>
-          <Countdown />
+          <Countdown
+            heading="{name} ({discount} Rabatt) endet in:"
+            headingClassName="text-center text-lg"
+          />
         </div>
       </div>
       <div className="grid md:grid-cols-3 gap-y-8 gap-x-10 mt-30">

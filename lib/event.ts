@@ -1,9 +1,23 @@
 // Central place to edit event copy & data shown across the landing page.
 // Dates, deadlines, and all customer-facing text live here so they stay in sync.
 
-// Early-bird deadline used for the countdown + urgency messaging.
-// Format: ISO string (local time).
-export const earlyBirdDeadline = "2027-01-31T23:59:59";
+// Discount tiers, in order. The page shows whichever tier is active right now
+// (checked in the visitor's browser) and hides discount messaging once all
+// have ended. `until` is an ISO string (local time).
+export const discountTiers = [
+  {
+    name: "Super Early Bird",
+    discount: "20%",
+    until: "2027-01-31T23:59:59",
+    untilLabel: "31.01.2027",
+  },
+  {
+    name: "Early Bird",
+    discount: "10%",
+    until: "2027-03-31T23:59:59",
+    untilLabel: "31.03.2027",
+  },
+];
 
 // Total number of spots and how many are still available.
 // Update `spotsLeft` as bookings come in to drive the scarcity messaging.
@@ -59,7 +73,9 @@ export const schedule = [
   },
 ];
 
-// Testimonials – replace with real quotes, names, and photos.
+// Testimonials – NOT shown on the page (see app/page.tsx). These are
+// placeholders: publishing invented reviews is illegal (UWG). Replace with real
+// quotes from participants (with their consent), then re-add <Testimonials />.
 // `image` is optional; falls back to initials if omitted.
 export const testimonials = [
   {

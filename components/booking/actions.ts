@@ -3,10 +3,15 @@
 import { bookingFormSchema } from "./validations";
 import { resend } from "@/lib/resend";
 import { BookingEmailTemplate } from "./email-template";
+import { checkSpam } from "@/lib/spam";
 
 const senderEmail: string = process.env.RESEND_FROM_EMAIL as string;
 
 export const sendBookingInquiry = async (formData: FormData) => {
+  const spam = await checkSpam(formData, "booking");
+  if (spam === "bot") return;
+  if (spam === "rate-limited") throw new Error("Too many requests");
+
   const parsedData = bookingFormSchema.safeParse(Object.fromEntries(formData));
 
   if (!parsedData.success) {

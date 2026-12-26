@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { spotsLeft } from "@/lib/event";
+import DiscountNote from "./discountNote";
 
 const StickyCta = () => {
   const [visible, setVisible] = useState(false);
@@ -26,7 +27,8 @@ const StickyCta = () => {
         <div className="leading-tight">
           <p className="font-bold text-pink-500">Platz sichern</p>
           <p className="text-xs text-gray-500">
-            noch {spotsLeft} Plätze · 20% Frühbucher
+            noch {spotsLeft} Plätze
+            <DiscountNote short prefix=" · " />
           </p>
         </div>
         <Link

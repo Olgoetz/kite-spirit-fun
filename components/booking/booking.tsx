@@ -32,6 +32,7 @@ import { cn } from "@/lib/utils";
 import { bookingFormSchema, type BookingFormData } from "./validations";
 import { z } from "zod";
 import { Textarea } from "../ui/textarea";
+import SpamFields from "../spamFields";
 
 export function Booking({
   package_name,
@@ -108,7 +109,7 @@ export function Booking({
         <Button
           className={cn(
             "wbroder-white border-2",
-            styles ? styles : "white bg-transparent"
+            styles ? styles : "white bg-transparent",
           )}
         >
           Buchungsanfrage
@@ -121,7 +122,8 @@ export function Booking({
             Fülle das Formular aus, um deine Buchungsanfrage zu senden.
           </DialogDescription>
         </DialogHeader>
-        <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+        <form className="relative flex flex-col gap-4" onSubmit={handleSubmit}>
+          <SpamFields />
           <Label htmlFor="packageName">Paket</Label>
           <Input readOnly name="packageName" disabled value={package_name} />
           <Label htmlFor="name">Name</Label>
@@ -153,6 +155,9 @@ export function Booking({
 
           <Label>Nachricht (optional)</Label>
           <Textarea name="message" />
+          {errors?.message && (
+            <p className="text-red-500 text-sm">{errors.message._errors[0]}</p>
+          )}
 
           {/* <Label htmlFor="wantKite">Ich möchte/kann Kitesurfen</Label> */}
           {/* <Switch

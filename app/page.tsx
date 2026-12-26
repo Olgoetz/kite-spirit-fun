@@ -9,7 +9,6 @@ import Packages from "@/components/packages";
 import Speparator from "@/components/separator";
 import Inclusions from "@/components/inclusions";
 import Schedule from "@/components/schedule";
-import Testimonials from "@/components/testimonials";
 import Partners from "@/components/partners";
 import Faq from "@/components/faq";
 import StickyCta from "@/components/stickyCta";
@@ -25,7 +24,7 @@ export default function Home() {
       <Inclusions />
       <Schedule />
       <Packages />
-      <Testimonials />
+      {/* Testimonials hidden until real participant quotes are in lib/event.ts. */}
       <Partners />
       <Aboutme />
       <Faq />

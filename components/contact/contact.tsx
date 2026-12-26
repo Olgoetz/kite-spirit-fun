@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { contactFormSchema, type ContactFormData } from "./validations";
 import { set, z } from "zod";
 import { sendContactMessage } from "./actions";
+import SpamFields from "../spamFields";
 import { CheckCircle2Icon, X } from "lucide-react";
 
 export default function Contact() {
@@ -81,9 +82,10 @@ export default function Contact() {
           <div className=" w-full h-full ">
             <form
               ref={fromRef}
-              className="flex flex-col gap-4"
+              className="relative flex flex-col gap-4"
               onSubmit={handleSubmit}
             >
+              <SpamFields />
               <Label htmlFor="name">Name</Label>
               <Input name="name" type="text" />
               {errors?.name && (

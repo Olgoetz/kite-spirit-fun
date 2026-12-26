@@ -3,10 +3,15 @@
 import { resend } from "@/lib/resend";
 import { contactFormSchema } from "./validations";
 import ContactFormEmailTemplate from "./email-template";
+import { checkSpam } from "@/lib/spam";
 
 const senderEmail: string = process.env.RESEND_FROM_EMAIL as string;
 
 export const sendContactMessage = async (formData: FormData) => {
+  const spam = await checkSpam(formData, "contact");
+  if (spam === "bot") return;
+  if (spam === "rate-limited") throw new Error("Too many requests");
+
   const parsedData = contactFormSchema.safeParse(Object.fromEntries(formData));
 
   if (!parsedData.success) {
