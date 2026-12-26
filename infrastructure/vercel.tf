@@ -1,7 +1,7 @@
 
 resource "vercel_project" "this" {
   name      = github_repository.this.name
-  framework = "nextjs"
+  framework = "astro"
 
 
   git_repository = {

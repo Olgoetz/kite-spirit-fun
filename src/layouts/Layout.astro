@@ -1,0 +1,108 @@
+---
+import "@/styles/globals.css";
+import StructuredData from "@/components/StructuredData.astro";
+import Navbar from "@/components/navbar";
+import Footer from "@/components/Footer.astro";
+import ScrollToTopButton from "@/components/scrollToTopButton";
+import { Toaster } from "@/components/ui/sonner";
+import Analytics from "@vercel/analytics/astro";
+
+interface Props {
+  /** Page title; rendered as "<title> | Move Spirit Fun". Omit on the home page. */
+  title?: string;
+  description?: string;
+  /** Adds the Event structured data (home page only). */
+  structuredData?: boolean;
+}
+
+const defaultTitle =
+  "Move, Spirit und Fun Event (Ocean Edition) in Soma Bay, Ägypten";
+const defaultDescription =
+  "Kitesurfen, Yoga und Fitness Event in Soma Bay mit Michaela Süßbauer und Katja Frank. Erlebe unvergessliche Momente am Roten Meer!";
+
+const {
+  title,
+  description = defaultDescription,
+  structuredData = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | Move Spirit Fun` : defaultTitle;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/opengraph-image.png", Astro.site);
+const ogAlt = "Move, Spirit und Fun Event - Ocean Edition in Soma Bay";
+
+const keywords = [
+  "Kitesurfen",
+  "Fitness",
+  "Yoga",
+  "Kitecamp",
+  "The Breakers",
+  "Soma Bay",
+  "Michaela Süßbauer",
+  "Katja Frank",
+  "Ägypten",
+  "Rotes Meer",
+  "Kitesurf Event",
+  "Yoga Retreat",
+  "Fitness Urlaub",
+];
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(",")} />
+    <meta name="author" content="Michaela Süßbauer" />
+    <meta name="author" content="Katja Frank" />
+    <meta name="creator" content="Kite Spirit Fun" />
+    <meta name="publisher" content="Kite Spirit Fun" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <meta
+      name="robots"
+      content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+    />
+    <meta
+      name="google-site-verification"
+      content="S0UOqtGUvuYIkbo8hbWv47yEfZf7ef4ZapyzIMVsngM"
+    />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Kite Spirit Fun" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {structuredData && <StructuredData />}
+  </head>
+  <body>
+    <Navbar client:load />
+    <slot />
+    <Footer />
+
+    <Toaster client:idle position="bottom-right" />
+    <ScrollToTopButton client:idle />
+    <Analytics />
+  </body>
+</html>

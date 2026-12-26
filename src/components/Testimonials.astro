@@ -1,0 +1,57 @@
+---
+// Hidden for now (see src/pages/index.astro): the quotes in lib/event.ts are
+// placeholders. Replace them with real participant quotes before showing this.
+import { Quote } from "lucide-react";
+import { testimonials } from "@/lib/event";
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+---
+
+<div class="container px-4 max-w-350 mx-auto">
+  <h2 class="scroll-mt-20 pt-20 text-center font-bold text-3xl md:text-5xl uppercase border-b pb-2 text-pink-500">
+    Das sagen Teilnehmer
+  </h2>
+  <p class="text-center text-lg mt-6 mb-10 max-w-2xl mx-auto">
+    Viele kommen Jahr für Jahr wieder. Das sagen sie über ihre Woche in Soma
+    Bay.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {testimonials.map((t) => (
+      <figure
+        class="flex flex-col bg-white rounded-xl p-6 shadow-sm"
+      >
+        <Quote className="text-pink-500 mb-4" size={32} />
+        <blockquote class="text-gray-700 grow italic">
+          &bdquo;{t.quote}&ldquo;
+        </blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          {t.image ? (
+            <img
+              src={t.image}
+              alt={t.name}
+              width="48"
+              height="48"
+              loading="lazy"
+              class="h-12 w-12 rounded-full object-cover"
+            />
+          ) : (
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-pink-100 font-bold text-pink-500">
+              {initials(t.name)}
+            </span>
+          )}
+          <div>
+            <p class="font-bold">{t.name}</p>
+            <p class="text-sm text-gray-500">{t.detail}</p>
+          </div>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</div>

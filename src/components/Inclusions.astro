@@ -1,0 +1,54 @@
+---
+import { inclusions } from "@/lib/event";
+import {
+  Martini,
+  Dumbbell,
+  Users,
+  UtensilsCrossed,
+  Ship,
+  Bus,
+  Umbrella,
+  Waves,
+  BedDouble,
+} from "lucide-react";
+import { TbYoga } from "react-icons/tb";
+
+const iconMap = {
+  cocktail: Martini,
+  yoga: TbYoga,
+  fitness: Dumbbell,
+  trainer: Users,
+  dinner: UtensilsCrossed,
+  boat: Ship,
+  shuttle: Bus,
+  beach: Umbrella,
+  dive: Waves,
+  halfboard: BedDouble,
+} as const;
+---
+
+<div class="container px-4 max-w-350 mx-auto">
+  <h2 class="scroll-mt-20 pt-20 text-center font-bold text-3xl md:text-5xl uppercase border-b pb-2 text-pink-500">
+    Das ist alles dabei
+  </h2>
+  <p class="text-center text-lg mt-6 mb-10 max-w-2xl mx-auto">
+    In jedem Paket enthalten – damit du dich nur noch um eines kümmern
+    musst: eine unvergessliche Woche zu genießen.
+  </p>
+
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+    {
+      inclusions.map((item) => {
+        const Icon = iconMap[item.icon as keyof typeof iconMap] ?? Waves;
+        return (
+          <div class="flex flex-col items-center text-center gap-3 bg-white rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-pink-100">
+              <Icon className="text-pink-500" size={24} />
+            </span>
+            <p class="text-sm text-gray-700">{item.text}</p>
+          </div>
+        );
+      })
+    }
+  </div>
+</div>

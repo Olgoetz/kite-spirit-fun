@@ -1,0 +1,35 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/Hero.astro";
+import Event from "@/components/Event.astro";
+import Separator from "@/components/Separator.astro";
+import Inclusions from "@/components/Inclusions.astro";
+import Schedule from "@/components/Schedule.astro";
+import Packages from "@/components/Packages.astro";
+import Partners from "@/components/Partners.astro";
+import Aboutme from "@/components/Aboutme.astro";
+import Faq from "@/components/Faq.astro";
+import Contact from "@/components/Contact.astro";
+import StickyCta from "@/components/stickyCta";
+import background from "@/assets/background.JPG";
+---
+
+<Layout structuredData>
+  <main>
+    <Hero />
+    <Event />
+
+    <Separator image={background} alt="SomaBay Ägypten" />
+
+    <Inclusions />
+    <Schedule />
+    <Packages />
+    {/* Testimonials hidden until real participant quotes are in lib/event.ts. */}
+    <Partners />
+    <Aboutme />
+    <Faq />
+    <Contact />
+
+    <StickyCta client:load />
+  </main>
+</Layout>
