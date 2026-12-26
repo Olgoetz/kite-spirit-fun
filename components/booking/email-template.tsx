@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Html, Body, Container, Tailwind } from "@react-email/components";
+import { Html, Head, Body, Container, Tailwind } from "@react-email/components";
 import { BookingFormData } from "./validations";
 
 export const BookingEmailTemplate: React.FC<Readonly<BookingFormData>> = ({
@@ -13,6 +13,8 @@ export const BookingEmailTemplate: React.FC<Readonly<BookingFormData>> = ({
   return (
     <Html>
       <Tailwind>
+        {/* Required: Tailwind puts styles it can't inline (e.g. space-y-4) here. */}
+        <Head />
         <Body className="bg-wite my-auto mx-auto">
           <Container className="font-sans border border-solid border-[#eaeaea] rounded my-[40px] mx-auto p-[20px] w-[650px]">
             <h1 className="text-2xl">Neue Buchungsanfrage von {name}</h1>
